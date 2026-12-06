@@ -29,7 +29,7 @@ class _StampCardState extends State<StampCard> {
     }
   }
 
-  int get _columns => widget.total <= 12 ? 4 : (widget.total <= 20 ? 5 : 6);
+  int get _columns => widget.total <= 24 ? 6 : 8;
 
   @override
   Widget build(BuildContext context) {
@@ -75,8 +75,8 @@ class _StampCardState extends State<StampCard> {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               crossAxisCount: _columns,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
               children: [
                 for (var i = 0; i < total; i++)
                   _Slot(
@@ -170,7 +170,7 @@ class StatTile extends StatelessWidget {
             border: Border.all(color: highlight ? Brand.primary : Brand.line.withValues(alpha: 0.6)),
           ),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [

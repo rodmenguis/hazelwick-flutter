@@ -130,6 +130,7 @@ class _SpecialTile extends ConsumerWidget {
           onTap: () => context.push('/special/${special.id}'),
           child: Ink(
             decoration: BoxDecoration(
+              color: Brand.surface,
               borderRadius: BorderRadius.circular(Brand.rCard),
               border: Border.all(color: Brand.line.withValues(alpha: 0.6)),
               boxShadow: Brand.shadow,

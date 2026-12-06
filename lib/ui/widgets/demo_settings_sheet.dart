@@ -8,6 +8,7 @@ import 'common.dart';
 
 Future<void> showDemoSettings(BuildContext context) => showModalBottomSheet<void>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => const DemoSettingsSheet(),
@@ -74,7 +75,7 @@ class _DemoSettingsSheetState extends ConsumerState<DemoSettingsSheet> {
     final cfg = ref.watch(serverConfigProvider);
     final session = ref.watch(sessionProvider);
     return Padding(
-      padding: EdgeInsets.fromLTRB(24, 0, 24, 24 + MediaQuery.viewInsetsOf(context).bottom),
+      padding: EdgeInsets.fromLTRB(24, 0, 24, 24 + MediaQuery.viewInsetsOf(context).bottom + MediaQuery.paddingOf(context).bottom),
       child: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,

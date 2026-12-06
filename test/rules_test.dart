@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hazelwick_pantry_rewards/core/format.dart';
@@ -260,16 +260,71 @@ void main() {
     });
   });
 
+  group('shop clock consistency', () {
+    // Cookie happy hour: starts 5 Dec 18:00Z, ends 7 Dec 06:00Z in the seed (anchor 6 Dec 18:00Z).
+    Special cookie(PantryEngine e) => e.specialDetail('spc_003').special;
+
+    test('status and the printed end time use the same instant, whatever the install time', () {
+      for (var hour = 0; hour < 24; hour += 3) {
+        final install = DateTime.utc(2026, 12, 9, hour, 49);
+        final e = freshEngine(now: install);
+        final s = cookie(e);
+        // Rebasing keeps the 12 hour distance from install to end.
+        expect(s.endsAt!.difference(install), const Duration(hours: 12));
+        expect(e.specialStatus(s), SpecialStatus.active);
+        final shopEnd = ShopTime.toShop(s.endsAt!);
+        final h12 = shopEnd.hour % 12 == 0 ? 12 : shopEnd.hour % 12;
+        final label = specialEndLabel(s);
+        expect(label, contains(keepTogether('$h12:49 ${shopEnd.hour < 12 ? 'AM' : 'PM'} CST')));
+      }
+    });
+
+    test('status flips to ended exactly at the printed end instant', () {
+      final data = freshData();
+      final end = data.specials.firstWhere((s) => s.id == 'spc_003').endsAt!;
+      var t = end.subtract(const Duration(seconds: 1));
+      final e = PantryEngine(data, now: () => t);
+      expect(e.specialStatus(cookie(e)), SpecialStatus.active);
+      t = end;
+      expect(e.specialStatus(cookie(e)), SpecialStatus.ended);
+    });
+
+    test('device zone never matters: the same instant prints the same text', () {
+      final utc = DateTime.utc(2026, 12, 7, 6);
+      final local = utc.toLocal();
+      expect(ShopTime.toShop(local), ShopTime.toShop(utc));
+      final a = Special(id: 'x', title: 't', description: '', imagePath: null, startsAt: utc, endsAt: utc, active: true, createdAt: utc);
+      final b = Special(id: 'x', title: 't', description: '', imagePath: null, startsAt: local, endsAt: local, active: true, createdAt: utc);
+      expect(specialEndLabel(a), specialEndLabel(b));
+      expect(specialEndLabel(a), keepTogether('Ends Mon, 12:00 AM CST'));
+    });
+
+    test('summer prints CDT, winter CST', () {
+      expect(ShopTime.abbreviationAt(DateTime.utc(2026, 7, 1, 18)), 'CDT');
+      expect(ShopTime.abbreviationAt(DateTime.utc(2026, 12, 6, 18)), 'CST');
+    });
+
+    test('date phrases hold together: no plain spaces inside a phrase', () {
+      final text = specialAvailability(cookie(freshEngine()));
+      for (final line in text.split('\n')) {
+        // Every space inside a phrase is non-breaking.
+        expect(line.contains(RegExp(r'[0-9] [AP]M')), isFalse, reason: line);
+        expect(line.contains(' '), isFalse);
+        expect(line.startsWith('Starts\u00A0') || line.startsWith('Ends\u00A0'), isTrue, reason: line);
+      }
+    });
+  });
+
   group('formatting', () {
     test('member codes and relative times', () {
       expect(formatMemberCode('204227'), '204 227');
       final now = DateTime.utc(2026, 12, 6, 20, 14); // 2:14 PM Chicago
-      expect(relativeTime(now, now), 'Today, 2:14 PM');
-      expect(relativeTime(DateTime.utc(2026, 12, 5, 22, 47), now), 'Yesterday, 4:47 PM');
-      expect(relativeTime(DateTime.utc(2026, 12, 2, 22, 47), now), 'Wed, 4:47 PM');
-      expect(relativeTime(DateTime.utc(2026, 5, 14, 21, 47), now), '14 May, 4:47 PM');
+      expect(relativeTime(now, now), keepTogether('Today, 2:14 PM'));
+      expect(relativeTime(DateTime.utc(2026, 12, 5, 22, 47), now), keepTogether('Yesterday, 4:47 PM'));
+      expect(relativeTime(DateTime.utc(2026, 12, 2, 22, 47), now), keepTogether('Wed, 4:47 PM'));
+      expect(relativeTime(DateTime.utc(2026, 5, 14, 21, 47), now), keepTogether('14 May, 4:47 PM'));
       final s = freshEngine().specialDetail('spc_001').special; // ends 9 Dec 18:00Z
-      expect(specialEndLabel(s), 'Ends Wed, 12:00 PM');
+      expect(specialEndLabel(s), keepTogether('Ends Wed, 12:00 PM CST'));
       expect(specialEndLabel(freshEngine().specialDetail('spc_002').special), 'While it lasts');
     });
 

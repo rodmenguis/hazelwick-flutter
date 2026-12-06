@@ -46,13 +46,15 @@ class OwnerNumbersScreen extends ConsumerWidget {
             await ref.read(ownerNumbersProvider.future);
           },
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+            padding: const EdgeInsets.only(top: 4, bottom: 24),
             children: [
+              // Full-bleed strip: tabs run off the right screen edge so it reads as scrollable.
               SizedBox(
                 height: 64,
                 child: SingleChildScrollView(
                   key: const Key('owner-tabs'),
                   scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Row(
                     children: [
                       const _Tab(label: 'Numbers', selected: true),
@@ -61,17 +63,25 @@ class OwnerNumbersScreen extends ConsumerWidget {
                   ),
                 ),
               ),
-              Align(
-                alignment: Alignment.centerRight,
-                child: TextButton.icon(
-                  key: const Key('open-till'),
-                  onPressed: () => context.go('/till'),
-                  icon: const Icon(Icons.point_of_sale_rounded, size: 18),
-                  label: const Text('Open till'),
+              Padding(
+                padding: kPagePad,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: TextButton.icon(
+                        key: const Key('open-till'),
+                        onPressed: () => context.go('/till'),
+                        icon: const Icon(Icons.point_of_sale_rounded, size: 18),
+                        label: const Text('Open till'),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    asyncBody<OwnerNumbers>(numbers, (n) => _Grid(n: n)),
+                  ],
                 ),
               ),
-              const SizedBox(height: 4),
-              asyncBody<OwnerNumbers>(numbers, (n) => _Grid(n: n)),
             ],
           ),
         ),

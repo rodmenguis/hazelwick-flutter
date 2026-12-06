@@ -10,6 +10,15 @@ String formatMemberCode(String code) {
   return code;
 }
 
+/// Keeps a date or time phrase on one line: every space (including the narrow
+/// no-break space newer intl versions put before AM/PM) becomes U+00A0.
+String keepTogether(String s) => s.replaceAll(RegExp('[ \u202F]'), '\u00A0');
+
+/// Shop-zone clock text for an instant, e.g. "Ends Sun 6 Dec, 8:49 PM CST". The zone is always
+/// stated because the shop is pinned to America/Chicago, whatever zone the device is set to.
+String _shopStamp(String prefix, DateFormat f, DateTime instant) =>
+    keepTogether('$prefix${f.format(ShopTime.toShop(instant))} ${ShopTime.abbreviationAt(instant)}');
+
 final DateFormat _time = DateFormat('h:mm a');
 final DateFormat _weekdayTime = DateFormat('EEE, h:mm a');
 final DateFormat _dayMonthTime = DateFormat('d MMM, h:mm a');
@@ -22,25 +31,25 @@ String relativeTime(DateTime at, DateTime now) {
   final dayA = DateTime.utc(a.year, a.month, a.day);
   final dayN = DateTime.utc(n.year, n.month, n.day);
   final diff = dayN.difference(dayA).inDays;
-  if (diff <= 0) return 'Today, ${_time.format(a)}';
-  if (diff == 1) return 'Yesterday, ${_time.format(a)}';
-  if (diff < 7) return _weekdayTime.format(a);
-  return _dayMonthTime.format(a);
+  if (diff <= 0) return keepTogether('Today, ${_time.format(a)}');
+  if (diff == 1) return keepTogether('Yesterday, ${_time.format(a)}');
+  if (diff < 7) return keepTogether(_weekdayTime.format(a));
+  return keepTogether(_dayMonthTime.format(a));
 }
 
 /// "Ends Tue, 8:00 PM" or "While it lasts".
 String specialEndLabel(Special s) {
   if (s.endsAt == null) return 'While it lasts';
-  return 'Ends ${_weekdayTime.format(ShopTime.toShop(s.endsAt!))}';
+  return _shopStamp('Ends ', _weekdayTime, s.endsAt!);
 }
 
 /// Longer availability text for the detail screen.
 String specialAvailability(Special s) {
   if (s.startsAt == null && s.endsAt == null) return 'While it lasts';
   final parts = <String>[];
-  if (s.startsAt != null) parts.add('Starts ${_weekdayDayTime.format(ShopTime.toShop(s.startsAt!))}');
-  if (s.endsAt != null) parts.add('Ends ${_weekdayDayTime.format(ShopTime.toShop(s.endsAt!))}');
-  return parts.join(', ');
+  if (s.startsAt != null) parts.add(_shopStamp('Starts ', _weekdayDayTime, s.startsAt!));
+  if (s.endsAt != null) parts.add(_shopStamp('Ends ', _weekdayDayTime, s.endsAt!));
+  return parts.join('\n');
 }
 
 String codeKindLabel(CodeKind k) => switch (k) {

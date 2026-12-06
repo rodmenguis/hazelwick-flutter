@@ -18,6 +18,9 @@ class ShopTime {
     return Duration(hours: dst ? -5 : -6);
   }
 
+  /// "CST" or "CDT" at the given instant.
+  static String abbreviationAt(DateTime instant) => offsetAt(instant).inHours == -5 ? 'CDT' : 'CST';
+
   /// Wall-clock time in Chicago (UTC-flagged).
   static DateTime toShop(DateTime instant) {
     final utc = instant.toUtc();

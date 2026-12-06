@@ -141,6 +141,7 @@ class SettingsButton extends ConsumerWidget {
 Future<void> showCodeSheet(BuildContext context, {required String code, required String label}) {
   return showModalBottomSheet<void>(
     context: context,
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     builder: (ctx) => CodeSheet(code: code, label: label),
@@ -155,7 +156,7 @@ class CodeSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
+      padding: EdgeInsets.fromLTRB(24, 0, 24, 24 + MediaQuery.paddingOf(context).bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

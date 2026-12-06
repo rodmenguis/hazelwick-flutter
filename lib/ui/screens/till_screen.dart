@@ -260,12 +260,17 @@ class _TillScreenState extends ConsumerState<TillScreen> {
             const SizedBox(height: 4),
             Text(formatMemberCode(m.member.memberCode), key: const Key('till-member-code'), style: Type.code(size: 20, color: Brand.inkMuted)),
             const SizedBox(height: 20),
-            Row(
-              children: [
-                Expanded(child: _Fact(label: 'Stamps', value: ofCard(shown, m.stampsPerCard), valueKey: const Key('till-stamps'))),
-                Expanded(child: _Fact(label: 'Rewards available', value: '${m.balance.rewardsAvailable}', valueKey: const Key('till-rewards'))),
-                Expanded(child: _Fact(label: 'To next treat', value: '${m.toNextTreat}', valueKey: const Key('till-next'))),
-              ],
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: _Fact(label: 'Stamps', value: ofCard(shown, m.stampsPerCard), valueKey: const Key('till-stamps'))),
+                  const SizedBox(width: 8),
+                  Expanded(child: _Fact(label: 'Rewards available', value: '${m.balance.rewardsAvailable}', valueKey: const Key('till-rewards'))),
+                  const SizedBox(width: 8),
+                  Expanded(child: _Fact(label: 'To next treat', value: '${m.toNextTreat}', valueKey: const Key('till-next'))),
+                ],
+              ),
             ),
           ],
         ),
@@ -343,12 +348,22 @@ class _Fact extends StatelessWidget {
   final Key valueKey;
 
   @override
-  Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(value, key: valueKey, style: Type.display(size: 24, height: 1.2, color: Brand.primary)),
-          Text(label, style: Type.caption()),
-        ],
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+        decoration: BoxDecoration(color: Brand.cream, borderRadius: BorderRadius.circular(Brand.rControl), border: Border.all(color: Brand.line)),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(value, key: valueKey, style: Type.display(size: 24, height: 1.2, color: Brand.primary)),
+            ),
+            const SizedBox(height: 2),
+            Text(label, style: Type.caption()),
+          ],
+        ),
       );
 }
 

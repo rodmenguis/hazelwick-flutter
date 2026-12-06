@@ -104,17 +104,41 @@ class WelcomeScreen extends ConsumerWidget {
   }
 }
 
-/// Decorative mini card: a row of stamp slots, some filled.
+/// Decorative mini card: rows of six stamp slots filling the content width, some filled.
 class _StampStrip extends StatelessWidget {
   const _StampStrip({required this.total, required this.filled});
   final int total;
   final int filled;
 
+  static const _columns = 6;
+  static const _gap = 10.0;
+
   @override
   Widget build(BuildContext context) {
     final shown = total.clamp(1, 12);
+    final rows = (shown / _columns).ceil();
+    Widget slot(int i) {
+      if (i >= shown) return const SizedBox.shrink();
+      final on = i < filled;
+      return AspectRatio(
+        aspectRatio: 1,
+        child: LayoutBuilder(
+          builder: (context, c) => Container(
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: on ? Brand.accent : Brand.surfaceAlt,
+              border: on ? null : Border.all(color: Brand.line, width: 2),
+            ),
+            child: on ? Glyph(GlyphKind.bun, size: c.biggest.shortestSide * 0.48, color: Brand.primary) : null,
+          ),
+        ),
+      );
+    }
+
     return ExcludeSemantics(
       child: Container(
+        width: double.infinity,
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           color: Brand.surface,
@@ -122,22 +146,19 @@ class _StampStrip extends StatelessWidget {
           boxShadow: Brand.shadow,
           border: Border.all(color: Brand.line.withValues(alpha: 0.6)),
         ),
-        child: Wrap(
-          spacing: 10,
-          runSpacing: 10,
+        child: Column(
           children: [
-            for (var i = 0; i < shown; i++)
-              Container(
-                width: 36,
-                height: 36,
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: i < filled ? Brand.accent : Brand.surfaceAlt,
-                  border: i < filled ? null : Border.all(color: Brand.line, width: 2),
-                ),
-                child: i < filled ? const Glyph(GlyphKind.bun, size: 18, color: Brand.primary) : null,
+            for (var r = 0; r < rows; r++) ...[
+              if (r > 0) const SizedBox(height: _gap),
+              Row(
+                children: [
+                  for (var c = 0; c < _columns; c++) ...[
+                    if (c > 0) const SizedBox(width: _gap),
+                    Expanded(child: slot(r * _columns + c)),
+                  ],
+                ],
               ),
+            ],
           ],
         ),
       ),

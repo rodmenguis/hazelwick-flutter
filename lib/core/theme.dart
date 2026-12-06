@@ -1,4 +1,3 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Colour tokens from BRAND.md (light theme only).
@@ -34,27 +33,38 @@ class Brand {
 }
 
 /// Typography helpers: Fraunces for display, Nunito Sans for UI, JetBrains Mono for codes.
+/// The three fonts are bundled as assets (variable fonts, OFL), so the app works offline.
+TextStyle _font(String family, FontWeight w, {double? size, double? height, Color? color, double? letterSpacing}) => TextStyle(
+      fontFamily: family,
+      fontWeight: w,
+      fontVariations: [FontVariation.weight(w.value.toDouble())],
+      fontSize: size,
+      height: height,
+      color: color,
+      letterSpacing: letterSpacing,
+    );
+
 class Type {
   const Type._();
 
   static TextStyle display({double size = 32, double height = 38 / 32, Color color = Brand.ink, FontWeight w = FontWeight.w700}) =>
-      GoogleFonts.fraunces(fontSize: size, height: height, fontWeight: w, color: color);
+      _font('Fraunces', w, size: size, height: height, color: color);
 
   static TextStyle title({Color color = Brand.ink}) => display(size: 24, height: 30 / 24, color: color, w: FontWeight.w600);
 
   static TextStyle section({Color color = Brand.ink}) => display(size: 18, height: 24 / 18, color: color, w: FontWeight.w600);
 
   static TextStyle body({Color color = Brand.ink, FontWeight w = FontWeight.w400, double size = 16}) =>
-      GoogleFonts.nunitoSans(fontSize: size, height: 24 / 16, fontWeight: w, color: color);
+      _font('NunitoSans', w, size: size, height: 24 / 16, color: color);
 
   static TextStyle caption({Color color = Brand.inkMuted, FontWeight w = FontWeight.w600}) =>
-      GoogleFonts.nunitoSans(fontSize: 13, height: 18 / 13, fontWeight: w, color: color);
+      _font('NunitoSans', w, size: 13, height: 18 / 13, color: color);
 
   static TextStyle label({Color color = Brand.ink, double size = 16}) =>
-      GoogleFonts.nunitoSans(fontSize: size, fontWeight: FontWeight.w700, color: color);
+      _font('NunitoSans', FontWeight.w700, size: size, color: color);
 
   static TextStyle code({Color color = Brand.ink, double size = 28}) =>
-      GoogleFonts.jetBrainsMono(fontSize: size, height: 32 / 28, fontWeight: FontWeight.w600, letterSpacing: size * 0.12, color: color);
+      _font('JetBrainsMono', FontWeight.w600, size: size, height: 32 / 28, letterSpacing: size * 0.12, color: color);
 }
 
 ThemeData buildTheme() {
@@ -89,7 +99,8 @@ ThemeData buildTheme() {
   );
 
   final base = ThemeData(useMaterial3: true, colorScheme: scheme);
-  final textTheme = GoogleFonts.nunitoSansTextTheme(base.textTheme).apply(
+  final textTheme = base.textTheme.apply(
+    fontFamily: 'NunitoSans',
     bodyColor: Brand.ink,
     displayColor: Brand.ink,
   );
@@ -107,6 +118,7 @@ ThemeData buildTheme() {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
+      titleSpacing: 20,
       titleTextStyle: Type.section(),
     ),
     filledButtonTheme: FilledButtonThemeData(
