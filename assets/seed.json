@@ -1,0 +1,1709 @@
+{
+  "_note": "Fictional demo data for Hazelwick Pantry Rewards. All people are fake and all emails use example.com. Timestamps are anchored to meta.anchor; at load, add (now minus meta.anchor) to every timestamp so specials stay live. Members with birthdayThisMonth true must have the month of dateOfBirth replaced by the current month at load. Codes: RDM- reward, SP- special, BD- birthday.",
+  "meta": {
+    "brand": "Hazelwick Pantry",
+    "anchor": "2026-12-06T18:00:00.000Z",
+    "timezone": "America/Chicago",
+    "version": 1
+  },
+  "settings": {
+    "stampsPerCard": 12,
+    "maxStampsPerOrder": 10,
+    "rewardName": "Free cinnamon bun",
+    "rewardDescription": "Redeem one free cinnamon bun at the counter.",
+    "welcomeHeadline": "Twelve stamps. One warm bun."
+  },
+  "staff": [
+    {
+      "id": "stf_001",
+      "fullName": "Olive Owner",
+      "workEmail": "olive.owner@example.com",
+      "role": "owner",
+      "active": true,
+      "createdAt": "2026-02-09T18:00:00.000Z",
+      "revokedAt": null
+    },
+    {
+      "id": "stf_002",
+      "fullName": "Sam Stamper",
+      "workEmail": "sam.stamper@example.com",
+      "role": "staff",
+      "active": true,
+      "createdAt": "2026-08-08T18:00:00.000Z",
+      "revokedAt": null
+    },
+    {
+      "id": "stf_003",
+      "fullName": "Tess Till",
+      "workEmail": "tess.till@example.com",
+      "role": "staff",
+      "active": true,
+      "createdAt": "2026-10-07T18:00:00.000Z",
+      "revokedAt": null
+    },
+    {
+      "id": "stf_004",
+      "fullName": "Rory Retired",
+      "workEmail": "rory.retired@example.com",
+      "role": "staff",
+      "active": false,
+      "createdAt": "2026-03-31T18:00:00.000Z",
+      "revokedAt": "2026-09-07T18:00:00.000Z"
+    }
+  ],
+  "members": [
+    {
+      "id": "mem_001",
+      "fullName": "Ava Demo",
+      "dateOfBirth": "1990-01-01",
+      "email": "ava.demo@example.com",
+      "phone": "555-0100",
+      "memberCode": "204227",
+      "createdAt": "2026-05-20T18:00:00.000Z",
+      "emailOptIn": false,
+      "deletedAt": null,
+      "birthdayThisMonth": true
+    },
+    {
+      "id": "mem_002",
+      "fullName": "Ben Sample",
+      "dateOfBirth": "1991-06-08",
+      "email": "ben.sample@example.com",
+      "phone": "555-0101",
+      "memberCode": "241364",
+      "createdAt": "2026-05-29T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_003",
+      "fullName": "Cleo Test",
+      "dateOfBirth": "1992-11-15",
+      "email": "cleo.test@example.com",
+      "phone": "555-0102",
+      "memberCode": "278501",
+      "createdAt": "2026-06-07T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_004",
+      "fullName": "Dev Placeholder",
+      "dateOfBirth": "1993-04-22",
+      "email": "dev.placeholder@example.com",
+      "phone": "555-0103",
+      "memberCode": "315638",
+      "createdAt": "2026-06-16T18:00:00.000Z",
+      "emailOptIn": false,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_005",
+      "fullName": "Esme Fakename",
+      "dateOfBirth": "1994-09-02",
+      "email": "esme.fakename@example.com",
+      "phone": "555-0104",
+      "memberCode": "352775",
+      "createdAt": "2026-06-25T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_006",
+      "fullName": "Finn Mockup",
+      "dateOfBirth": "1995-02-09",
+      "email": "finn.mockup@example.com",
+      "phone": "555-0105",
+      "memberCode": "389912",
+      "createdAt": "2026-07-04T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": true
+    },
+    {
+      "id": "mem_007",
+      "fullName": "Gia Dummy",
+      "dateOfBirth": "1996-07-16",
+      "email": "gia.dummy@example.com",
+      "phone": "555-0106",
+      "memberCode": "427049",
+      "createdAt": "2026-07-13T18:00:00.000Z",
+      "emailOptIn": false,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_008",
+      "fullName": "Hugo Example",
+      "dateOfBirth": "1997-12-23",
+      "email": "hugo.example@example.com",
+      "phone": "555-0107",
+      "memberCode": "464186",
+      "createdAt": "2026-07-22T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_009",
+      "fullName": "Isla Testington",
+      "dateOfBirth": "1998-05-03",
+      "email": "isla.testington@example.com",
+      "phone": "555-0108",
+      "memberCode": "501323",
+      "createdAt": "2026-07-31T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_010",
+      "fullName": "Jude Sandbox",
+      "dateOfBirth": "1999-10-10",
+      "email": "jude.sandbox@example.com",
+      "phone": "555-0109",
+      "memberCode": "538460",
+      "createdAt": "2026-08-09T18:00:00.000Z",
+      "emailOptIn": false,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_011",
+      "fullName": "Kai Notreal",
+      "dateOfBirth": "1990-03-17",
+      "email": "kai.notreal@example.com",
+      "phone": "555-0110",
+      "memberCode": "575597",
+      "createdAt": "2026-08-18T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_012",
+      "fullName": "Lena Faux",
+      "dateOfBirth": "1991-08-24",
+      "email": "lena.faux@example.com",
+      "phone": "555-0111",
+      "memberCode": "612734",
+      "createdAt": "2026-08-27T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_013",
+      "fullName": "Milo Pretend",
+      "dateOfBirth": "1992-01-04",
+      "email": "milo.pretend@example.com",
+      "phone": "555-0112",
+      "memberCode": "649871",
+      "createdAt": "2026-09-05T18:00:00.000Z",
+      "emailOptIn": false,
+      "deletedAt": null,
+      "birthdayThisMonth": true
+    },
+    {
+      "id": "mem_014",
+      "fullName": "Nora Specimen",
+      "dateOfBirth": "1993-06-11",
+      "email": "nora.specimen@example.com",
+      "phone": "555-0113",
+      "memberCode": "687008",
+      "createdAt": "2026-09-14T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_015",
+      "fullName": "Otis Stub",
+      "dateOfBirth": "1994-11-18",
+      "email": "otis.stub@example.com",
+      "phone": "555-0114",
+      "memberCode": "724145",
+      "createdAt": "2026-09-23T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_016",
+      "fullName": "Pia Sampleton",
+      "dateOfBirth": "1995-04-25",
+      "email": "pia.sampleton@example.com",
+      "phone": "555-0115",
+      "memberCode": "761282",
+      "createdAt": "2026-10-02T18:00:00.000Z",
+      "emailOptIn": false,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_017",
+      "fullName": "Quinn Demoson",
+      "dateOfBirth": "1996-09-05",
+      "email": "quinn.demoson@example.com",
+      "phone": "555-0116",
+      "memberCode": "798419",
+      "createdAt": "2026-10-11T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_018",
+      "fullName": "Remy Fixture",
+      "dateOfBirth": "1997-02-12",
+      "email": "remy.fixture@example.com",
+      "phone": "555-0117",
+      "memberCode": "835556",
+      "createdAt": "2026-10-20T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_019",
+      "fullName": "Sage Mockley",
+      "dateOfBirth": "1998-07-19",
+      "email": "sage.mockley@example.com",
+      "phone": "555-0118",
+      "memberCode": "872693",
+      "createdAt": "2026-10-29T18:00:00.000Z",
+      "emailOptIn": false,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    },
+    {
+      "id": "mem_020",
+      "fullName": "Tove Testwell",
+      "dateOfBirth": "1999-12-26",
+      "email": "tove.testwell@example.com",
+      "phone": "555-0119",
+      "memberCode": "909830",
+      "createdAt": "2026-11-07T18:00:00.000Z",
+      "emailOptIn": true,
+      "deletedAt": null,
+      "birthdayThisMonth": false
+    }
+  ],
+  "specials": [
+    {
+      "id": "spc_001",
+      "title": "Two for Tuesday",
+      "description": "Buy any cinnamon bun, get a drip coffee on us.",
+      "imagePath": "special-bun.svg",
+      "startsAt": "2026-12-04T18:00:00.000Z",
+      "endsAt": "2026-12-09T18:00:00.000Z",
+      "active": true,
+      "createdAt": "2026-12-01T18:00:00.000Z"
+    },
+    {
+      "id": "spc_002",
+      "title": "Free oat milk swap",
+      "description": "Swap to oat milk on any latte, no charge.",
+      "imagePath": "special-coffee.svg",
+      "startsAt": null,
+      "endsAt": null,
+      "active": true,
+      "createdAt": "2026-11-06T18:00:00.000Z"
+    },
+    {
+      "id": "spc_003",
+      "title": "Cookie happy hour",
+      "description": "Half price cookies from 3 PM to 5 PM.",
+      "imagePath": "special-cookie.svg",
+      "startsAt": "2026-12-05T18:00:00.000Z",
+      "endsAt": "2026-12-07T06:00:00.000Z",
+      "active": true,
+      "createdAt": "2026-12-03T18:00:00.000Z"
+    },
+    {
+      "id": "spc_004",
+      "title": "Weekend brunch box",
+      "description": "Opens next weekend: pastry, fruit cup and coffee for one price.",
+      "imagePath": "special-brunch.svg",
+      "startsAt": "2026-12-11T18:00:00.000Z",
+      "endsAt": "2026-12-13T18:00:00.000Z",
+      "active": true,
+      "createdAt": "2026-12-05T18:00:00.000Z"
+    },
+    {
+      "id": "spc_005",
+      "title": "Autumn spice latte",
+      "description": "Our seasonal latte, now finished for the year.",
+      "imagePath": "special-coffee.svg",
+      "startsAt": "2026-10-07T18:00:00.000Z",
+      "endsAt": "2026-11-26T18:00:00.000Z",
+      "active": true,
+      "createdAt": "2026-10-06T18:00:00.000Z"
+    },
+    {
+      "id": "spc_006",
+      "title": "Staff pick pie",
+      "description": "Withdrawn by the owner.",
+      "imagePath": "special-cookie.svg",
+      "startsAt": null,
+      "endsAt": null,
+      "active": false,
+      "createdAt": "2026-10-27T18:00:00.000Z"
+    }
+  ],
+  "codes": [
+    {
+      "id": "cod_144",
+      "code": "RDM-K7M2QX",
+      "kind": "reward",
+      "memberId": "mem_005",
+      "specialId": null,
+      "createdAt": "2026-11-28T18:00:00.000Z",
+      "redeemedAt": "2026-11-28T18:30:00.000Z",
+      "redeemedByStaffId": "stf_002"
+    },
+    {
+      "id": "cod_145",
+      "code": "RDM-H4T9ZB",
+      "kind": "reward",
+      "memberId": "mem_014",
+      "specialId": null,
+      "createdAt": "2026-11-06T18:00:00.000Z",
+      "redeemedAt": null,
+      "redeemedByStaffId": null
+    },
+    {
+      "id": "cod_146",
+      "code": "SP-N3R8WC",
+      "kind": "special",
+      "memberId": "mem_001",
+      "specialId": "spc_002",
+      "createdAt": "2026-12-02T18:00:00.000Z",
+      "redeemedAt": "2026-12-03T18:00:00.000Z",
+      "redeemedByStaffId": "stf_003"
+    },
+    {
+      "id": "cod_147",
+      "code": "SP-P5D6VJ",
+      "kind": "special",
+      "memberId": "mem_007",
+      "specialId": "spc_001",
+      "createdAt": "2026-12-05T18:00:00.000Z",
+      "redeemedAt": null,
+      "redeemedByStaffId": null
+    },
+    {
+      "id": "cod_148",
+      "code": "SP-Y2F7GA",
+      "kind": "special",
+      "memberId": "mem_002",
+      "specialId": "spc_005",
+      "createdAt": "2026-11-16T18:00:00.000Z",
+      "redeemedAt": "2026-11-17T18:00:00.000Z",
+      "redeemedByStaffId": "stf_002"
+    },
+    {
+      "id": "cod_149",
+      "code": "BD-C9L4SE",
+      "kind": "birthday",
+      "memberId": "mem_003",
+      "specialId": null,
+      "createdAt": "2025-11-01T18:00:00.000Z",
+      "redeemedAt": "2025-11-02T18:00:00.000Z",
+      "redeemedByStaffId": "stf_003"
+    }
+  ],
+  "stampEvents": [
+    {
+      "id": "evt_023",
+      "memberId": "mem_005",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-10-28T11:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_024",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-10-30T04:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_094",
+      "memberId": "mem_014",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-10-30T05:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_025",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-10-31T21:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_095",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-10-31T22:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_026",
+      "memberId": "mem_005",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-02T14:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_096",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-02T15:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_027",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-04T06:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_097",
+      "memberId": "mem_014",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-04T07:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_028",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-05T23:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_098",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-06T00:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_116",
+      "memberId": "mem_014",
+      "staffId": null,
+      "kind": "reward_debit",
+      "delta": -12,
+      "createdAt": "2026-11-06T18:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_029",
+      "memberId": "mem_005",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-07T16:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_099",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-07T17:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_030",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-09T09:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_100",
+      "memberId": "mem_014",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-09T10:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_031",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-11T02:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_101",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-11T03:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_032",
+      "memberId": "mem_005",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-12T18:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_102",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-12T19:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_033",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-14T11:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_103",
+      "memberId": "mem_014",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-14T12:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_034",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-16T04:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_062",
+      "memberId": "mem_009",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-16T05:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_104",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-16T05:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_008",
+      "memberId": "mem_002",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-16T07:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_035",
+      "memberId": "mem_005",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-17T21:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_063",
+      "memberId": "mem_009",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-17T22:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_105",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-17T22:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_009",
+      "memberId": "mem_002",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-18T00:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_036",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-19T14:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_064",
+      "memberId": "mem_009",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-19T15:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_106",
+      "memberId": "mem_014",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-19T15:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_010",
+      "memberId": "mem_002",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-19T17:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_037",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-21T06:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_065",
+      "memberId": "mem_009",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-21T07:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_107",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-21T07:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_132",
+      "memberId": "mem_019",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-21T07:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_011",
+      "memberId": "mem_002",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-21T09:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_052",
+      "memberId": "mem_007",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-21T09:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_038",
+      "memberId": "mem_005",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-22T23:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_066",
+      "memberId": "mem_009",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-23T00:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_108",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-23T00:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_133",
+      "memberId": "mem_019",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-23T00:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_012",
+      "memberId": "mem_002",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-23T02:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_053",
+      "memberId": "mem_007",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-23T02:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_084",
+      "memberId": "mem_012",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-23T02:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_039",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-24T16:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_067",
+      "memberId": "mem_009",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-24T17:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_109",
+      "memberId": "mem_014",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-24T17:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_134",
+      "memberId": "mem_019",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-24T17:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_013",
+      "memberId": "mem_002",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-24T19:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_054",
+      "memberId": "mem_007",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-24T19:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_085",
+      "memberId": "mem_012",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-24T19:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_001",
+      "memberId": "mem_001",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-24T20:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_117",
+      "memberId": "mem_016",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-24T20:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_040",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T09:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_074",
+      "memberId": "mem_010",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T09:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_068",
+      "memberId": "mem_009",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T10:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_110",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T10:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_135",
+      "memberId": "mem_019",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T10:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_014",
+      "memberId": "mem_002",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T12:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_055",
+      "memberId": "mem_007",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T12:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_086",
+      "memberId": "mem_012",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T12:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_002",
+      "memberId": "mem_001",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T13:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_118",
+      "memberId": "mem_016",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-26T13:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_041",
+      "memberId": "mem_005",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T02:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_075",
+      "memberId": "mem_010",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T02:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_069",
+      "memberId": "mem_009",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T03:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_111",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T03:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_136",
+      "memberId": "mem_019",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T03:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_127",
+      "memberId": "mem_018",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T04:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_015",
+      "memberId": "mem_002",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T05:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_056",
+      "memberId": "mem_007",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T05:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_087",
+      "memberId": "mem_012",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T05:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_003",
+      "memberId": "mem_001",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T06:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_047",
+      "memberId": "mem_006",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T06:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_119",
+      "memberId": "mem_016",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-28T06:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_046",
+      "memberId": "mem_005",
+      "staffId": null,
+      "kind": "reward_debit",
+      "delta": -12,
+      "createdAt": "2026-11-28T18:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_042",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T18:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_076",
+      "memberId": "mem_010",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T18:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_070",
+      "memberId": "mem_009",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T19:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_112",
+      "memberId": "mem_014",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T19:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_137",
+      "memberId": "mem_019",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T19:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_128",
+      "memberId": "mem_018",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T20:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_016",
+      "memberId": "mem_002",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T21:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_057",
+      "memberId": "mem_007",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T21:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_088",
+      "memberId": "mem_012",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T21:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_004",
+      "memberId": "mem_001",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T22:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_048",
+      "memberId": "mem_006",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T22:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_080",
+      "memberId": "mem_011",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T22:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_120",
+      "memberId": "mem_016",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-11-29T22:48:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_043",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T11:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_077",
+      "memberId": "mem_010",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T11:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_071",
+      "memberId": "mem_009",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T12:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_113",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T12:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_138",
+      "memberId": "mem_019",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T12:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_020",
+      "memberId": "mem_003",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T13:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_129",
+      "memberId": "mem_018",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T13:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_017",
+      "memberId": "mem_002",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T14:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_058",
+      "memberId": "mem_007",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T14:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_089",
+      "memberId": "mem_012",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T14:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_124",
+      "memberId": "mem_017",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T14:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_005",
+      "memberId": "mem_001",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T15:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_049",
+      "memberId": "mem_006",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T15:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_081",
+      "memberId": "mem_011",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T15:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_121",
+      "memberId": "mem_016",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-01T15:36:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_044",
+      "memberId": "mem_005",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T04:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_078",
+      "memberId": "mem_010",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T04:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_072",
+      "memberId": "mem_009",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T05:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_114",
+      "memberId": "mem_014",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T05:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_139",
+      "memberId": "mem_019",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T05:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_021",
+      "memberId": "mem_003",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T06:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_092",
+      "memberId": "mem_013",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T06:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_130",
+      "memberId": "mem_018",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T06:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_018",
+      "memberId": "mem_002",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T07:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_059",
+      "memberId": "mem_007",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T07:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_090",
+      "memberId": "mem_012",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T07:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_125",
+      "memberId": "mem_017",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T07:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_006",
+      "memberId": "mem_001",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T08:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_050",
+      "memberId": "mem_006",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T08:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_082",
+      "memberId": "mem_011",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T08:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_122",
+      "memberId": "mem_016",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-03T08:24:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_045",
+      "memberId": "mem_005",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T21:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_079",
+      "memberId": "mem_010",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T21:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_141",
+      "memberId": "mem_020",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T21:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_073",
+      "memberId": "mem_009",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T22:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_115",
+      "memberId": "mem_014",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T22:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_140",
+      "memberId": "mem_019",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T22:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_022",
+      "memberId": "mem_003",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T23:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_061",
+      "memberId": "mem_008",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T23:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_093",
+      "memberId": "mem_013",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T23:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_131",
+      "memberId": "mem_018",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-04T23:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_019",
+      "memberId": "mem_002",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-05T00:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_060",
+      "memberId": "mem_007",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-05T00:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_091",
+      "memberId": "mem_012",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-05T00:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_126",
+      "memberId": "mem_017",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-05T00:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_007",
+      "memberId": "mem_001",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-05T01:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_051",
+      "memberId": "mem_006",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-05T01:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_083",
+      "memberId": "mem_011",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-05T01:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_123",
+      "memberId": "mem_016",
+      "staffId": "stf_002",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-05T01:12:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_142",
+      "memberId": "mem_006",
+      "staffId": "stf_003",
+      "kind": "stamp",
+      "delta": 1,
+      "createdAt": "2026-12-06T15:00:00.000Z",
+      "undoesEventId": null
+    },
+    {
+      "id": "evt_143",
+      "memberId": "mem_006",
+      "staffId": "stf_003",
+      "kind": "undo",
+      "delta": -1,
+      "createdAt": "2026-12-06T15:05:00.000Z",
+      "undoesEventId": "evt_142"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+    "name": "Hazelwick Pantry Rewards",
+    "short_name": "Hazelwick Pantry",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#FFF8EE",
+    "theme_color": "#8A3B12",
+    "description": "A fictional cafe stamp card app (portfolio demo).",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
