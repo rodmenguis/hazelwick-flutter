@@ -317,7 +317,7 @@
     {
       "id": "spc_003",
       "title": "Cookie happy hour",
-      "description": "Half price cookies from 3 PM to 5 PM.",
+      "description": "Half price cookies while this special runs.",
       "imagePath": "special-cookie.svg",
       "startsAt": "2026-12-05T18:00:00.000Z",
       "endsAt": "2026-12-07T06:00:00.000Z",
